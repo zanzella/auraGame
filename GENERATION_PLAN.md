@@ -29,8 +29,8 @@ Questa generazione copre le fasi 0, 1 e 2 della roadmap e la sua sezione "Priori
 
 Sono la base di partenza. La fase 1.1 le controlla sul PC e le scrive nel documento di architettura, che Vasile approva.
 
-- **Versione: Unreal 5.8.4.** La 5.9 è uscita il 10 dicembre 2026 e non risultano ancora correzioni pubblicate; la 5.8 ne ha già ricevute quattro. La 5.8 include già il collegamento sperimentale tra editor e agenti, e il progetto di animazioni gratuito di Epic ha una versione per la 5.8. Passare più avanti alla 5.9 è possibile, tornare indietro no. Fonte: R0-003, R0-002.
-- **Compilatore.** Visual Studio 2026 è già installato con i componenti per i giochi. Va aggiornato il compilatore 14.50: c'è la 14.50.35717, Epic consiglia almeno la 14.50.35723. Sul PC c'è anche la 14.52, che Epic non nomina: il progetto deve usare la 14.50 in modo esplicito. Epic indica .NET 10 e sul PC c'è solo l'SDK 11: la fase controlla se serve aggiungerlo. Fonte: R0-003.
+- **Versione: Unreal 5.9.0** (deciso da Vasile il 29 dicembre 2026, al posto della 5.8.4 proposta): era già installata e il progetto è creato con questa. È una prima versione e non si torna a una precedente.
+- **Compilatore.** Visual Studio 2026 e il compilatore 14.50.35741 vanno bene: non c'è niente da installare né aggiornare. Dettagli in `docs/ops/ambiente.md`.
 - **Base del progetto.** Modello "Third Person" in C++ senza varianti. La variante "Combat" di Epic serve solo da leggere: non abbiamo conferma che sia adatta alla rete. Fonte: R0-002.
 - **Abilità: Gameplay Ability System**, il sistema di Unreal per attributi, costi e abilità. Costa di più all'inizio, ma gestisce già la rete e servirà per gli otto Chip, i tempi di ricarica e il Mana. Si usa solo la parte necessaria all'arena. Proposta: per il giocatore il sistema vive nel PlayerState, che sopravvive alla morte del personaggio; per i nemici vive nel personaggio. Fonte: R0-001.
 - **Movimento: il componente standard di Unreal** (CharacterMovementComponent). Il nuovo sistema "Mover" è ancora sperimentale. Attacchi e schivate usano le animazioni "montage", l'unica strada in rete descritta dallo staff di Epic. Fonte: R0-001.
@@ -40,7 +40,7 @@ Sono la base di partenza. La fase 1.1 le controlla sul PC e le scrive nel docume
 ## Chi fa cosa
 
 **Vasile, a mano, con istruzioni passo passo:**
-- creare o usare l'account Epic, installare il Launcher e Unreal, aggiornare Visual Studio;
+- creare il progetto Unreal (fatto) e caricare la copia su GitHub con il push;
 - scaricare animazioni, armi e suoni gratuiti da Fab, Mixamo e siti simili, perché servono i suoi account e l'accettazione delle licenze;
 - giocare e dire che cosa non va. Nessun test automatico può dire se il combattimento è divertente.
 
@@ -68,8 +68,7 @@ Sono la base di partenza. La fase 1.1 le controlla sul PC e le scrive nel docume
 
 ## Rischi
 
-- **Spazio su disco.** Ci sono circa 99 GB liberi. Epic non pubblica la dimensione dell'installazione; gli utenti parlano di circa 55 GB installati e, senza conferma, di 120-130 GB temporanei. La fase 1.1 legge la dimensione nel Launcher prima di scaricare, installa solo i componenti per Windows e punta ad avere almeno 150 GB liberi. Fortnite occupa 32 GB e Rocket League 44 GB; che cosa togliere lo decide solo Vasile. Fonte: R0-003.
-- **Launcher.** Il registro di Windows indica l'Epic Games Launcher in una cartella che non esiste più: probabilmente va reinstallato.
+- **Spazio su disco.** Circa 99 GB liberi su C: con Unreal già installato; la fase 1.1 misura quanto occupano progetto e cache.
 - **Animazioni gratuite.** Nessun pacchetto verificato copre tutto: schivata, parata, parry, stordimento e finisher potrebbero arrivare da fonti diverse e vanno adattati al manichino. Se una manca si usa un'animazione simile, dichiarata come segnaposto. Fonte: R0-002.
 - **Comandi di test.** Alcune opzioni da riga di comando di Unreal sono confermate solo da forum. La fase 1.1 le prova, e controlla anche che un test sbagliato apposta faccia fallire il comando. Fonte: R0-001.
 - **Combattimento in rete.** Le informazioni su schivate e colpi in rete sono poche e vecchie. Per questo la prova a due giocatori comincia nella fase 1.2 e non alla fine. Fonte: R0-001.
