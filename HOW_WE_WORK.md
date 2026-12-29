@@ -15,7 +15,10 @@ rules `rules/INDEX.md`; techniques `cookbook/INDEX.md`; ops detail `docs/ops/IND
 
 ## Developer <!-- roles: claude planner review auditor curator -->
 Code is written ONLY by external coders (OpenCode Go), NEVER by a Claude agent (no in-house `pa-coder`, no
-in-house escalation, no small code edits by Claude). Until they are set up, no code is written.
+in-house escalation, no small code edits by Claude). If both external models fail, the task is `blocked`.
+## External coders <!-- roles: claude expert planner -->
+All code: `opencode-go/deepseek`; if it fails, `opencode-go/qwen38-max`; never in-house. This replaces
+`qwen38-flash` wherever the phase 1.1 plan names it. `tools/pa_ext.py` carries a local patch for OpenCode headers.
 Who: Vasile Barbu. Experience: beginner. Domain: aura.
 Preferences: recommendations, not questions. Plain-English recaps at phase end. A notification
 whenever anything waits on them. Autonomy: full inside an approved plan; stop only at the two gates. Notification channel: toast.
