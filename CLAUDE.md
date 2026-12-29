@@ -1,5 +1,5 @@
 # aura — Project Architect 3.0
-Rumeno di merda
+Action RPG Soulslike in terza persona, Unreal Engine 5, PC, solo o co-op 2–4. Design: `docs/design/`.
 
 Roles: Claude (the partner) · expert · coder · retriever. Rules: the `project-architect` skill.
 Standing facts and tools: `HOW_WE_WORK.md`. Live plan: `phase-ends/current/PHASE_PLAN.md`
