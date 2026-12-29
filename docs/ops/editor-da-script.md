@@ -38,7 +38,7 @@ riporta al suo posto. Se non serve cambiare nulla, il file non viene riscritto.
 ## Che cosa resta a Vasile
 
 - guardare la mappa nell'editor e dire se l'aspetto va bene: gli script controllano i valori, non il risultato visivo.
-  Il cielo è nero perché la mappa ha solo una luce
+  Il cielo sarà probabilmente nero, perché la mappa ha solo una luce (non ancora guardato)
 - provare il gioco con Play e giudicare movimento, telecamera e sensazioni
 - chiudere l'editor prima che un agente lanci un comando, e salvare prima il proprio lavoro
 
