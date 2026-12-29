@@ -55,5 +55,5 @@
   "bench": {
     "window_max_pct": 80
   },
-  "external": {"remind": false, "coder": "opencode-go/deepseek", "escalate": ["opencode-go/qwen38-max"]}
+  "external": {"remind": false, "coder": "opencode-go/deepseek", "escalate": ["opencode-go/qwen38-max"], "dirs": ["C:/Users/zanto/Epic Games/UE_5.9"]}
 }
