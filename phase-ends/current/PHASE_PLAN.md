@@ -125,3 +125,4 @@ Vuoto: nessuna voce su Unreal. Le tecniche nuove (comando di prova, script Pytho
 - **Spazio su GitHub.** Ogni nuova versione di un file grande conta per intero (R1.1-006). Per ora i file sono pochi; il controllo si ripete quando arrivano animazioni e modelli.
 
 ## Changes
+- 2026-12-29 router: Developer chose the coder model: every task naming coder opencode-go/qwen38-flash (T2-T5) uses opencode-go/deepseek instead; fallback stays opencode-go/qwen38-max. Never in-house.
