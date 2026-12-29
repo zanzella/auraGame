@@ -6,3 +6,4 @@ T3 | done | Comando unico: compila il progetto, esegue il primo test e fallisce 
 T4 | done | Progetto leggero: toglie le varianti inutili, accende i plugin necessari, alleggerisce la grafica | - | tasks/T4.md | logs/T4.md | -
 T5 | done | Comando dell'editor: uno script Python crea, salva e ricontrolla una mappa di prova semplice | - | tasks/T5.md | logs/T5.md | R1.1-006
 T6 | done | Misure: memoria, disco e tempi con l'editor aperto e durante la compilazione | - | tasks/T6.md | logs/T6.md | R0-003
+T7 | review | Architettura: documento con cartelle, classi, abilità, rete, dati e nemici da approvare | - | tasks/T7.md | logs/T7.md | R0-001,R0-002,R1.1-007

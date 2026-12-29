@@ -72,7 +72,7 @@ PY = C:/Users/zanto/AppData/Local/Programs/Python/Python312/python.exe
 Long gates go through `tools/run.sh` with a raised timeout, never a poll loop.
 
 ## Conventions & house style <!-- roles: claude expert coder planner review auditor curator -->
-- <!-- TODO PROJECT_CONVENTION: no source found -->
+- Game folders, names, and where numbers live: `docs/architettura/ARCHITETTURA.md` §2 and §8 (binding once its `Stato:` line says approved)
 <!-- project-specific only; the general house style is in the project-architect skill -->
 
 ## Environment <!-- roles: claude expert coder planner review auditor curator -->
@@ -83,6 +83,7 @@ Long gates go through `tools/run.sh` with a raised timeout, never a poll loop.
 
 ## Docs map <!-- roles: expert coder planner review auditor curator -->
 - `docs/ops/INDEX.md` — setup, env, pins, per-topic ops notes
+- `docs/architettura/ARCHITETTURA.md` — game architecture: folders, names, classes, abilities, network, data, enemies (proposal until its `Stato:` line says approved)
 - `cookbook/INDEX.md` — techniques, grep by tag
 - `rules/INDEX.md` — full rule texts
 - `phase-ends/TASK_INDEX.md`, `phase-ends/RESEARCH_INDEX.md` — what was done and what was learned
@@ -90,4 +91,4 @@ Long gates go through `tools/run.sh` with a raised timeout, never a poll loop.
 - `docs/retired/` — everything moved out of the load order
 
 ## Living docs <!-- roles: claude expert planner curator -->
-- (none: a fresh install, no project document exists yet as of 2026-12-29)
+- `docs/architettura/ARCHITETTURA.md` — updated in the same task that changes the architecture
