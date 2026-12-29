@@ -5,3 +5,4 @@ T2 | done | Regole git: file di Unreal in Git LFS, cartelle temporanee escluse, 
 T3 | done | Comando unico: compila il progetto, esegue il primo test e fallisce quando deve | - | tasks/T3.md | logs/T3.md | R1.1-005
 T4 | done | Progetto leggero: toglie le varianti inutili, accende i plugin necessari, alleggerisce la grafica | - | tasks/T4.md | logs/T4.md | -
 T5 | done | Comando dell'editor: uno script Python crea, salva e ricontrolla una mappa di prova semplice | - | tasks/T5.md | logs/T5.md | R1.1-006
+T6 | done | Misure: memoria, disco e tempi con l'editor aperto e durante la compilazione | - | tasks/T6.md | logs/T6.md | R0-003

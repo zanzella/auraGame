@@ -5,3 +5,4 @@ C0002 | Unreal: a plugin disabled in the .uproject comes back through a dependen
 C0003 | Unreal: check map load, console variables and asset references with a Python commandlet | unreal,python,map,asset-registry | 2026-12-29 | 1.1/T4 | T4
 C0004 | Unreal: pin the MSVC compiler with CompilerVersion | unreal,msvc,ubt,build | 2026-12-29 | 1.1/T4 | T4
 C0005 | Unreal: create, save and recheck a map with a Python commandlet | unreal,python,map,commandlet | 2026-12-29 | 1.1/T5 | T5
+C0006 | Windows: sample free memory during a build or editor run with typeperf | windows,memory,measure,unreal,build | 2026-12-29 | 1.1/T6 | T6
