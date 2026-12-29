@@ -1,5 +1,5 @@
 # Journal records -- rebuilt by tools/records.py index; one line per outcome
-# filed through: 2026-12-29T19:35:24.588Z
+# filed through: 2026-12-29T20:39:07.246Z
 # id | date | kind | status | topic | first sentence | entry
 R1 | 2026-12-29 | decision | in force | Aura's design and the first generation | Generation 1 is the test arena only (movement, two weapons, one normal enemy, one miniboss); magic,… | .claude-state/journal/2026-12-29/203425-092r-claude-record.md
 R2 | 2026-12-29 | finding | in force | Aura's design and the first generation | The design documents are in docs/design/ (GDD, roadmap, technical prompt, copied from Downloads); t… | .claude-state/journal/2026-12-29/203425-092r-claude-record.md
@@ -13,5 +13,8 @@ R9 | 2026-12-29 | finding | in force | Git and the public GitHub repository | Fi
 R10 | 2026-12-29 | open | in force | Git and the public GitHub repository | He has not yet pushed (or has not said so); he should push after T2 sets the Git LFS rules -> remin… | .claude-state/journal/2026-12-29/203425-092r-claude-record.md
 R11 | 2026-12-29 | finding | in force | Unreal and the PC | Unreal 5.9.0 is in C:/Users/zanto/Epic Games/UE_5.9, the Launcher under AppData/Local/Epic Games, V… | .claude-state/journal/2026-12-29/203425-092r-claude-record.md
 R12 | 2026-12-29 | decision | in force | Unreal and the PC | The project is AuraGame/, C++ Third Person with no variant, Unreal 5.9 (in place of the generation… | .claude-state/journal/2026-12-29/203425-092r-claude-record.md
-R13 | 2026-12-29 | open | in force | Unreal and the PC | GENERATION_PLAN.md still says 5.8.4, installs and disk risk (lines 10, 32-33, 42-43, 71-72) -> corr… | .claude-state/journal/2026-12-29/203425-092r-claude-record.md
+R13 | 2026-12-29 | open | retired by .claude-state/journal/2026-12-29/213417-103r-claude-record.md (GENERATION_PLAN.md was corrected to Unreal 5.9.0 with nothing to install (commit 1948bc5)) | Unreal and the PC | GENERATION_PLAN.md still says 5.8.4, installs and disk risk (lines 10, 32-33, 42-43, 71-72) -> corr… | .claude-state/journal/2026-12-29/203425-092r-claude-record.md
 R14 | 2026-12-29 | finding | in force | Code only from external coders (OpenCode Go) | External coders ran real work in T2 and T3; PA3's judge also refuses them direct registry reads and… | .claude-state/journal/2026-12-29/205046-097r-claude-record.md
+R15 | 2026-12-29 | finding | superseded by R16 | Unreal and the PC | First T6 measurement, not yet its result: during a full build free memory on the 16 GB PC fell for… | .claude-state/journal/2026-12-29/213417-103r-claude-record.md
+R16 | 2026-12-29 | finding | in force | Unreal and the PC | Measured (T6): 16 GB are enough for now but with no margin; with the editor open about 13.3 of 15.8… | .claude-state/journal/2026-12-29/215417-106r-claude-record.md
+R17 | 2026-12-29 | open | in force | Arena architecture (phase 1.1 review) | T7's architecture document waits for the developer's approval, 8 choices all recommended yes (Gamep… | .claude-state/journal/2026-12-29/215417-106r-claude-record.md
