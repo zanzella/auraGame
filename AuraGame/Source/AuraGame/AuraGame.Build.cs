@@ -13,7 +13,6 @@ public class AuraGame : ModuleRules
 			"Core",
 			"CoreUObject",
 			"Engine",
-			"InputCore",
 			"EnhancedInput",
 			"AIModule",
 			"StateTreeModule",
@@ -25,20 +24,7 @@ public class AuraGame : ModuleRules
 		PrivateDependencyModuleNames.AddRange(new string[] { });
 
 		PublicIncludePaths.AddRange(new string[] {
-			"AuraGame",
-			"AuraGame/Variant_Platforming",
-			"AuraGame/Variant_Platforming/Animation",
-			"AuraGame/Variant_Combat",
-			"AuraGame/Variant_Combat/AI",
-			"AuraGame/Variant_Combat/Animation",
-			"AuraGame/Variant_Combat/Gameplay",
-			"AuraGame/Variant_Combat/Interfaces",
-			"AuraGame/Variant_Combat/UI",
-			"AuraGame/Variant_SideScrolling",
-			"AuraGame/Variant_SideScrolling/AI",
-			"AuraGame/Variant_SideScrolling/Gameplay",
-			"AuraGame/Variant_SideScrolling/Interfaces",
-			"AuraGame/Variant_SideScrolling/UI"
+			"AuraGame"
 		});
 
 		// Uncomment if you are using Slate UI
