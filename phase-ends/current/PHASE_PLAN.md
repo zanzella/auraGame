@@ -126,3 +126,4 @@ Vuoto: nessuna voce su Unreal. Le tecniche nuove (comando di prova, script Pytho
 
 ## Changes
 - 2026-12-29 router: Developer chose the coder model: every task naming coder opencode-go/qwen38-flash (T2-T5) uses opencode-go/deepseek instead; fallback stays opencode-go/qwen38-max. Never in-house.
+- 2026-12-29 router: Developer keeps the off-PC copy https://github.com/zanzella/auraGame PUBLIC (told the risks). Replaces the plan's private-repo requirement. Never commit third-party assets whose licence forbids public redistribution: exclude them or stop and ask.
