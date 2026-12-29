@@ -1,0 +1,16 @@
+# Journal records -- rebuilt by tools/records.py index; one line per outcome
+# filed through: 2026-12-29T19:18:44.059Z
+# id | date | kind | status | topic | first sentence | entry
+R1 | 2026-12-29 | decision | in force | Aura's design and the first generation | Generation 1 is the test arena only (movement, two weapons, one normal enemy, one miniboss); magic,… | .claude-state/journal/2026-12-29/203425-092r-claude-record.md
+R2 | 2026-12-29 | finding | in force | Aura's design and the first generation | The design documents are in docs/design/ (GDD, roadmap, technical prompt, copied from Downloads); t… | .claude-state/journal/2026-12-29/203425-092r-claude-record.md
+R3 | 2026-12-29 | decision | in force | Aura's design and the first generation | Write to the developer and present plans in simple Italian; he is a beginner. | .claude-state/journal/2026-12-29/203425-092r-claude-record.md
+R4 | 2026-12-29 | decision | in force | Code only from external coders (OpenCode Go) | All code is written by opencode-go/deepseek, fallback opencode-go/qwen38-max, never a Claude agent;… | .claude-state/journal/2026-12-29/203425-092r-claude-record.md
+R5 | 2026-12-29 | finding | in force | Code only from external coders (OpenCode Go) | OpenCode Go refuses PA3's requests without a local patch: Python's default User-Agent gets 403 code… | .claude-state/journal/2026-12-29/203425-092r-claude-record.md
+R6 | 2026-12-29 | finding | in force | Code only from external coders (OpenCode Go) | PA3's judge refuses external-coder commands that write git hooks or git config (e.g. | .claude-state/journal/2026-12-29/203425-092r-claude-record.md
+R7 | 2026-12-29 | open | in force | Code only from external coders (OpenCode Go) | Report the OpenCode headers problem to PA3 (developer agreed; text given to him, not confirmed sent… | .claude-state/journal/2026-12-29/203425-092r-claude-record.md
+R8 | 2026-12-29 | decision | in force | Git and the public GitHub repository | Agents do every commit and the developer only pushes, to origin https://github.com/zanzella/auraGam… | .claude-state/journal/2026-12-29/203425-092r-claude-record.md
+R9 | 2026-12-29 | finding | in force | Git and the public GitHub repository | Files from Unreal's Templates folder (Third Person template, mannequin) count as "Examples" in Epic… | .claude-state/journal/2026-12-29/203425-092r-claude-record.md
+R10 | 2026-12-29 | open | in force | Git and the public GitHub repository | He has not yet pushed (or has not said so); he should push after T2 sets the Git LFS rules -> remin… | .claude-state/journal/2026-12-29/203425-092r-claude-record.md
+R11 | 2026-12-29 | finding | in force | Unreal and the PC | Unreal 5.9.0 is in C:/Users/zanto/Epic Games/UE_5.9, the Launcher under AppData/Local/Epic Games, V… | .claude-state/journal/2026-12-29/203425-092r-claude-record.md
+R12 | 2026-12-29 | decision | in force | Unreal and the PC | The project is AuraGame/, C++ Third Person with no variant, Unreal 5.9 (in place of the generation… | .claude-state/journal/2026-12-29/203425-092r-claude-record.md
+R13 | 2026-12-29 | open | in force | Unreal and the PC | GENERATION_PLAN.md still says 5.8.4, installs and disk risk (lines 10, 32-33, 42-43, 71-72) -> corr… | .claude-state/journal/2026-12-29/203425-092r-claude-record.md
