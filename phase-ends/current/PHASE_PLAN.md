@@ -134,3 +134,4 @@ Vuoto: nessuna voce su Unreal. Le tecniche nuove (comando di prova, script Pytho
 - 2026-12-29 router: T5 next -> done
 - 2026-12-29 router: T6 next -> done
 - 2026-12-29 router: T7 next -> done
+- 2026-12-29 router: T7: architecture approved by Vasile, all 8 choices (S1-S6, D1, D2); ability system skeleton moves from phase 1.3 to 1.2 (S3)
