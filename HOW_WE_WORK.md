@@ -6,7 +6,7 @@
      Written at install (interview) and edited in the same task as whatever changed it (H7). -->
 
 ## Project <!-- roles: claude expert coder planner review auditor curator -->
-aura — Action RPG Soulslike in terza persona, Unreal Engine 5, PC, solo o co-op 2–4; pre-produzione, nessun codice.
+aura — Action RPG Soulslike in terza persona, Unreal Engine 5, PC, solo o co-op 2–4; pre-produzione; progetto in `AuraGame/`.
 Design (in Italian; the GDD is the source of truth for the game): `docs/design/GDD_Action_RPG_Soulslike.md`,
 `docs/design/Roadmap_Sviluppo_Unreal_Engine_5.md`, `docs/design/Prompt_Tecnico_Unreal_Engine_5.md`.
 The developer writes Italian: answer and present plans in Italian.
@@ -42,7 +42,7 @@ PY = C:/Users/zanto/AppData/Local/Programs/Python/Python312/python.exe
 | commit_task | `bash tools/commit_task.sh` | the only commit path; explicit paths, no trailers, never pushes |
 | run | `bash tools/run.sh` | any command that may print >40 lines |
 | curate | `PY tools/curate.py` | `memory --route\|--reindex`, `rules --reseed\|--demote`, `cookbook --demote`, `claude-md\|card --refresh`, `living-docs --entry`, `how-we-work --retire`; `--dry-run` first |
-| <!-- TODO PROJECT_TOOL: no source found --> | `<!-- TODO PROJECT_TOOL_COMMAND: no source found -->` | <!-- TODO PROJECT_TOOL_PURPOSE: no source found --> |
+| gioco | `PY scripts/gioco.py compila\|prova [filtro]\|verifica` | build the Unreal project and run its automation tests; `Verifica.bat` is the double-click form for the developer |
 
 ## Skills <!-- roles: expert planner -->
 <!-- one line per captured workflow; the SKILL.md is the canonical text -->
@@ -63,10 +63,12 @@ PY = C:/Users/zanto/AppData/Local/Programs/Python/Python312/python.exe
   a message naming the command that rebuilds it; it never skips a check quietly.
 
 ## Build / run / test <!-- roles: claude expert coder planner review auditor curator -->
-- Build: `<!-- TODO BUILD_COMMAND: no source found -->`
+- Build: `PY scripts/gioco.py compila` (editor closed on this project; the script stops if it is open, never closes it)
 - Run: `<!-- TODO RUN_COMMAND: no source found -->`
-- Test / the gate: `<!-- TODO TEST_COMMAND: no source found -->` — green means <!-- TODO GREEN_MEANS: no source found -->
-- Modes: <!-- TODO TEST_MODES: no source found -->
+- Test / the gate: `PY scripts/gioco.py verifica` (build + tests `Aura`) — green means exit 0: MSVC 14.50, at least one test passed, none failed or left unrun
+- Modes: `prova [filtro]` runs only the tests, on the last build (default filter `Aura`); `--tempo-massimo <min>` per step, default 30
+- Exit codes: 1 environment/usage · 2 build · 3 test failed · 4 no test found · 5 editor open · 6 timeout. Logs: `AuraGame/Saved/Gioco/` (5 newest kept)
+- Tests live in `AuraGame/Source/AuraGame/Tests/`, names `Aura.<Area>.<Name>`
 Long gates go through `tools/run.sh` with a raised timeout, never a poll loop.
 
 ## Conventions & house style <!-- roles: claude expert coder planner review auditor curator -->

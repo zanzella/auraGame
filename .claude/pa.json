@@ -55,5 +55,5 @@
   "bench": {
     "window_max_pct": 80
   },
-  "external": {"remind": false, "coder": "opencode-go/deepseek", "escalate": ["opencode-go/qwen38-max"], "dirs": ["C:/Users/zanto/Epic Games/UE_5.9"], "notes": ["2026-12-29 T2.c1: commands that write git hooks or git config (e.g. git lfs install) are refused by the judge; leave them out of briefs."]}
+  "external": {"remind": false, "coder": "opencode-go/deepseek", "escalate": ["opencode-go/qwen38-max"], "dirs": ["C:/Users/zanto/Epic Games/UE_5.9"], "notes": ["2026-12-29 T2.c1: commands that write git hooks or git config (e.g. git lfs install) are refused by the judge; leave them out of briefs.", "2026-12-29 T3.c1: the judge refuses direct registry reads and tasklist /m to the coder; PY scripts/gioco.py (build + Unreal tests) is allowed and ran fine."]}
 }

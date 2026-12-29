@@ -2,3 +2,4 @@
 <!-- T<n> | <status> | <title> | <tags> | tasks/T<n>.md | logs/T<n>.md | <research ids, comma-separated> -->
 T1 | done | Controlli: verifica Unreal, compilatore e coder esterni, poi guida Vasile a creare il progetto | - | tasks/T1.md | logs/T1.md | R0-002,R0-003,R0-004,R1.1-006,R1.1-007
 T2 | done | Regole git: file di Unreal in Git LFS, cartelle temporanee escluse, primo salvataggio del progetto | - | tasks/T2.md | logs/T2.md | R1.1-006
+T3 | done | Comando unico: compila il progetto, esegue il primo test e fallisce quando deve | - | tasks/T3.md | logs/T3.md | R1.1-005
