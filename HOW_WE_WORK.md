@@ -76,7 +76,7 @@ Long gates go through `tools/run.sh` with a raised timeout, never a poll loop.
 ## Environment <!-- roles: claude expert coder planner review auditor curator -->
 - OS / shells: Windows / powershell
 - Python: C:/Users/zanto/AppData/Local/Programs/Python/Python312/python.exe (3.12.10)
-- Pins: <!-- TODO PINS_SUMMARY: no source found --> — detail in `docs/ops/INDEX.md`
+- Pins: Unreal 5.9.0 (`C:/Users/zanto/Epic Games/UE_5.9`), MSVC 14.50.35741, Windows SDK 10.0.26100.0 — detail in `docs/ops/ambiente.md`
 - Harness gotchas that bite here: <!-- TODO HARNESS_GOTCHAS: no source found -->
 
 ## Docs map <!-- roles: expert coder planner review auditor curator -->
