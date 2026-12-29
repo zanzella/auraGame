@@ -28,6 +28,14 @@ Letto sul PC il 2026-12-29 (T1). Disco e memoria riletti alle 19:51.
 - `AuraGame/AuraGame.uproject`: creato da Vasile il 2026-12-29, C++, `EngineAssociation` 5.9. Prima compilazione riuscita con MSVC 14.50.35741 e SDK 10.0.26100.0.
 - I 753 file di `AuraGame/Content` erano identici (sha1) a file di `UE_5.9/Templates` (`TP_ThirdPerson`, `TemplateResources`).
 
+## Copia esterna
+- `origin` = `https://github.com/zanzella/auraGame.git`, **pubblico** per scelta di Vasile (R8), ramo `master`. Letto il 2026-12-29 (T8): vuoto, nessun invio ancora fatto.
+- Invia solo Vasile: `docs/guide/02-copia-su-github.md`. Gli agenti non inviano mai.
+- File LFS in tutta la storia: 754, 137 MB in `.git/lfs/objects`. GitHub gratuito: 10 GiB di spazio e 10 GiB di traffico al mese, su tutto l'account (R1.1-006).
+- Ogni commit contiene nome ed email di Vasile: l'invio li pubblica.
+- `SecurityToken` in `AuraGame/Config/DefaultEngine.ini` è del plugin AndroidFileServer, generato da Unreal, non una chiave di un account. Se un giorno si pubblica per Android, va rigenerato.
+- `git lfs push --dry-run` si blocca senza accesso a GitHub: non usarlo dagli agenti. Controllo in sola lettura: `git ls-remote origin`.
+
 ## Rileggere i valori
 - Unreal: `Engine/Build/Build.version`. Compilatore: versione del file `bin/Hostx64/x64/cl.exe`.
 - Disco e memoria (PowerShell): `(Get-PSDrive C).Free`; `Get-CimInstance Win32_OperatingSystem | Select TotalVisibleMemorySize,FreePhysicalMemory`.
