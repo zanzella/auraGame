@@ -4,6 +4,7 @@
 Uso:
     python scripts/gioco.py compila
     python scripts/gioco.py prova [filtro]
+    python scripts/gioco.py script <file.py> [argomenti...]
     python scripts/gioco.py verifica
     (aggiungi --tempo-massimo <minuti> per cambiare il limite di 30 minuti)
 """
@@ -36,6 +37,7 @@ ESITO_PROVE = 3
 ESITO_NESSUNA_PROVA = 4
 ESITO_EDITOR_APERTO = 5
 ESITO_TEMPO = 6
+ESITO_SCRIPT = 7
 ESITO_INTERROTTO = 130
 
 # Nomi dei campi scritti da Unreal in index.json.
@@ -44,6 +46,8 @@ CAMPI_RISULTATO = ("succeeded", "succeededWithWarnings", "failed", "notRun", "in
 RE_FILTRO = re.compile(r"^[A-Za-z0-9_.+\- ]+$")
 RE_TOOLCHAIN = re.compile(r"Using Visual Studio(?: \d{4})? (\S+) toolchain")
 RE_RIGA_ERRORE = re.compile(r"\berror\b\s*(?:C\d|LNK\d|:)|fatal error", re.IGNORECASE)
+RE_ERRORE_PYTHON = re.compile(r"LogPython: Error: ?(.*)$")
+RE_USCITA_AURA = re.compile(r"LogPython:\s*(AURA: .*)$")
 
 
 class ErroreUso(Exception):
@@ -68,7 +72,8 @@ def formatta_durata(secondi):
 
 
 def stampa_uso():
-    print("Uso: python scripts/gioco.py compila | prova [filtro] | verifica [--tempo-massimo <minuti>]")
+    print("Uso: python scripts/gioco.py compila | prova [filtro] | script <file.py> [argomenti...] | "
+          "verifica [--tempo-massimo <minuti>]")
 
 
 def leggi_minuti(valore):
@@ -114,6 +119,26 @@ def analizza_argomenti(argv):
         if not filtro or not RE_FILTRO.match(filtro):
             raise ErroreUso("il filtro delle prove puo' contenere solo lettere, numeri, spazi e i caratteri _ . + -")
         return comando, filtro, minuti
+    if comando == "script":
+        if len(resto) < 2:
+            raise ErroreUso("il comando 'script' vuole il percorso di un file .py")
+        percorso = Path(resto[1])
+        if percorso.suffix.lower() != ".py":
+            raise ErroreUso(f"il file dello script deve avere estensione .py: '{resto[1]}'")
+        for argomento in resto[2:]:
+            if '"' in argomento:
+                raise ErroreUso("gli argomenti dello script non possono contenere virgolette doppie")
+        if not percorso.is_file():
+            raise ErroreUso(f"non trovo il file dello script: {percorso}")
+        assoluto = percorso.resolve()
+        if " " in str(assoluto):
+            raise ErroreUso(
+                f"il percorso dello script contiene spazi, che Unreal non gestisce bene: {assoluto}. "
+                "Sposta lo script in un percorso senza spazi."
+            )
+        if '"' in str(assoluto):
+            raise ErroreUso(f"il percorso dello script contiene virgolette doppie: {assoluto}")
+        return comando, (assoluto, resto[2:]), minuti
     if comando == "verifica":
         if len(resto) != 1:
             raise ErroreUso("il comando 'verifica' non vuole altri argomenti")
@@ -272,20 +297,21 @@ def nuovo_nome(radice, prefisso):
 
 
 def pota_vecchi():
-    # Tiene solo i 5 log di compilazione e le 5 cartelle di prova piu' recenti creati da questo script.
+    # Tiene solo i 5 log di compilazione e le 5 cartelle di prova e di script piu' recenti creati da questo script.
     log = sorted(CARTELLA_GIOCO.glob("compila-*.log"), key=lambda p: p.stat().st_mtime, reverse=True)
     for vecchio in log[MANTIENI:]:
         try:
             vecchio.unlink()
         except OSError:
             pass
-    cartelle = sorted(
-        (p for p in CARTELLA_GIOCO.glob("prova-*") if p.is_dir()),
-        key=lambda p: p.stat().st_mtime,
-        reverse=True,
-    )
-    for vecchia in cartelle[MANTIENI:]:
-        shutil.rmtree(vecchia, ignore_errors=True)
+    for prefisso in ("prova-*", "script-*"):
+        cartelle = sorted(
+            (p for p in CARTELLA_GIOCO.glob(prefisso) if p.is_dir()),
+            key=lambda p: p.stat().st_mtime,
+            reverse=True,
+        )
+        for vecchia in cartelle[MANTIENI:]:
+            shutil.rmtree(vecchia, ignore_errors=True)
 
 
 def trova_versione_compilatore(testo):
@@ -485,6 +511,60 @@ def prova(motore, filtro, tempo_massimo):
     return ESITO_OK
 
 
+def esegui_script(motore, percorso, argomenti, tempo_massimo):
+    controlla_editor_chiuso()
+    editor = motore / "Engine" / "Binaries" / "Win64" / "UnrealEditor-Cmd.exe"
+    if not editor.is_file():
+        raise ErroreAmbiente(f"non trovo UnrealEditor-Cmd.exe di Unreal: {editor}")
+    print(f"Eseguo lo script {percorso}...", flush=True)
+    cartella = nuovo_nome(CARTELLA_GIOCO, "script")
+    cartella.mkdir()
+    pota_vecchi()
+    log_path = cartella / "console.log"
+    log_unreal = cartella / "unreal.log"
+    da_eseguire = str(percorso)
+    if argomenti:
+        da_eseguire += " " + " ".join(argomenti)
+    comando = (
+        f'"{editor}" "{UPROJECT}" '
+        f'-run=pythonscript -script="{da_eseguire}" '
+        f'-unattended -nullrhi -nosplash -nopause '
+        f'-abslog="{log_unreal}" -log'
+    )
+    codice = esegui_comando(comando, log_path, tempo_massimo)
+    log_da_mostrare = log_unreal if log_unreal.is_file() else log_path
+    testo = leggi_testo(log_da_mostrare)
+    errori = []
+    for riga in testo.splitlines():
+        trovato = RE_ERRORE_PYTHON.search(riga)
+        if trovato:
+            errori.append(trovato.group(1))
+    riuscito = (
+        codice == 0
+        and log_unreal.is_file()
+        and "Python script executed successfully" in testo
+        and not errori
+    )
+    if not riuscito:
+        print(f"Errore: lo script non e' riuscito (codice di uscita {codice}).")
+        if errori:
+            print("Errori riportati da Python:")
+            for messaggio in errori[:30]:
+                print(f"  {messaggio}")
+            if len(errori) > 30:
+                print(f"  ... e altri {len(errori) - 30} errori nel log.")
+        else:
+            print("Python non ha stampato righe di errore riconoscibili.")
+        print(f"Log completo: {log_da_mostrare}")
+        return ESITO_SCRIPT
+    for riga in testo.splitlines():
+        trovato = RE_USCITA_AURA.search(riga)
+        if trovato:
+            print(trovato.group(1))
+    print("Script eseguito con successo.")
+    return ESITO_OK
+
+
 def esegui(argv):
     avvio = time.monotonic()
     try:
@@ -495,6 +575,9 @@ def esegui(argv):
             esito = compila(motore, tempo)
         elif comando == "prova":
             esito = prova(motore, filtro or FILTRO_PREDEFINITO, tempo)
+        elif comando == "script":
+            percorso, argomenti = filtro
+            esito = esegui_script(motore, percorso, argomenti, tempo)
         else:
             esito = compila(motore, tempo)
             if esito == ESITO_OK:
