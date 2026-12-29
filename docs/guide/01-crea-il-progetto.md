@@ -38,7 +38,7 @@ Chiudi i programmi pesanti, come giochi e browser con molte schede: Unreal ha bi
 ## Quando hai finito
 Scrivi a Claude che il progetto è creato. Il file `C:\Users\zanto\aura\AuraGame\AuraGame.uproject` deve esistere: lo controlliamo noi.
 
-**Non salvare ancora `AuraGame` su GitHub** (niente commit e niente push di quella cartella). Il repository è pubblico: prima vanno preparate le regole per i file di Unreal e va chiarito quali contenuti di Epic si possono pubblicare.
+**Non salvare ancora `AuraGame` su GitHub** (niente commit e niente push di quella cartella). Prima vanno preparate le regole per i file di Unreal: è il compito successivo.
 
 ## Se qualcosa va storto
 - **"No compiler was found" o "Missing Compiler":** non installare nulla. Manda a Claude una foto del messaggio.

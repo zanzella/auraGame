@@ -16,12 +16,17 @@ Letto sul PC il 2026-12-29 (T1). Disco e memoria riletti alle 19:51.
 ## PC
 - Windows 11 Home 10.0.26300; i5-12600K (10 core, 16 thread); NVIDIA GeForce RTX 3060.
 - Disco C: 106477182976 byte liberi (99 GiB).
+  Dopo la creazione del progetto: 98195566592 byte liberi (91 GiB), con l'editor aperto.
 - Memoria: 16564088 KB totali (15,8 GiB), 5198512 KB liberi (5,0 GiB), nessun processo dell'editor trovato. Epic consiglia 32 GB (R0-003): è il limite più stretto.
 
 ## Coder esterni
 - `python tools/pa_ext.py check`: configurazione `opencode-go` collegata; `deepseek`, `qwen38-flash`, `qwen38-max` tutti `ok`.
 - `python tools/pa_ext.py set --show`: predefinito `opencode-go/deepseek`, ripiego `opencode-go/qwen38-max`. Mai `in-house`.
 - Fuori dal progetto possono leggere solo `C:/Users/zanto/Epic Games/UE_5.9`: permesso dato da Vasile il 2026-12-29.
+
+## Progetto
+- `AuraGame/AuraGame.uproject`: creato da Vasile il 2026-12-29, C++, `EngineAssociation` 5.9. Prima compilazione riuscita con MSVC 14.50.35741 e SDK 10.0.26100.0.
+- I 753 file di `AuraGame/Content` erano identici (sha1) a file di `UE_5.9/Templates` (`TP_ThirdPerson`, `TemplateResources`).
 
 ## Rileggere i valori
 - Unreal: `Engine/Build/Build.version`. Compilatore: versione del file `bin/Hostx64/x64/cl.exe`.
