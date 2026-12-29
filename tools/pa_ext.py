@@ -178,8 +178,11 @@ def _scrub(text, key):
 
 
 def _headers(key):
+    # LOCAL PATCH (aura): OpenCode Go refuses Python's default User-Agent (403, code 1010) and requires a session
+    # header (400 MissingSessionID). Drop when PA3 ships its own fix.
     return {"Authorization": "Bearer " + key, "anthropic-version": "2023-06-01",
-            "content-type": "application/json"}
+            "content-type": "application/json", "User-Agent": "pa3-external-coders",
+            "x-opencode-session": "pa3-setup"}
 
 
 def _post(url, key, model, max_tokens, timeout=60):
@@ -863,6 +866,11 @@ def child_env(folder, target, model_id, psid, label, extra=None):
                if k.upper() not in STRIP_ENV and not k.upper().startswith("ANTHROPIC_"))
     env.update({"CLAUDE_CONFIG_DIR": folder, "PA_EXT": target, "PA_EXT_MODEL": model_id, "PA_EXT_PARENT": psid,
                 "PA_EXT_LABEL": label, "PYTHONIOENCODING": "utf-8"})
+    # LOCAL PATCH (aura): OpenCode Go routes by a session header, one per run. Here and not in the folder's settings,
+    # which ensure_key_helper rewrites.
+    s = _dict(fsutil.read_json(os.path.join(folder, "settings.json")))
+    if "opencode.ai" in str(_dict(s.get("env")).get("ANTHROPIC_BASE_URL", "")):
+        env["ANTHROPIC_CUSTOM_HEADERS"] = "x-opencode-session: pa3-%s-%s" % (psid, label)
     env.update(extra or {})
     return env
 
