@@ -14,6 +14,8 @@ Constitution `PROJECT_CONTEXT.md`; roadmap `GENERATION_PLAN.md`;
 rules `rules/INDEX.md`; techniques `cookbook/INDEX.md`; ops detail `docs/ops/INDEX.md`.
 
 ## Developer <!-- roles: claude planner review auditor curator -->
+Code is written ONLY by external coders (OpenCode Go), NEVER by a Claude agent (no in-house `pa-coder`, no
+in-house escalation, no small code edits by Claude). Until they are set up, no code is written.
 Who: Vasile Barbu. Experience: beginner. Domain: aura.
 Preferences: recommendations, not questions. Plain-English recaps at phase end. A notification
 whenever anything waits on them. Autonomy: full inside an approved plan; stop only at the two gates. Notification channel: toast.
