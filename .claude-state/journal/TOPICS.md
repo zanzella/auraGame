@@ -1,5 +1,5 @@
 # Journal records -- rebuilt by tools/records.py index; one line per outcome
-# filed through: 2026-12-29T19:18:44.059Z
+# filed through: 2026-12-29T19:35:24.588Z
 # id | date | kind | status | topic | first sentence | entry
 R1 | 2026-12-29 | decision | in force | Aura's design and the first generation | Generation 1 is the test arena only (movement, two weapons, one normal enemy, one miniboss); magic,… | .claude-state/journal/2026-12-29/203425-092r-claude-record.md
 R2 | 2026-12-29 | finding | in force | Aura's design and the first generation | The design documents are in docs/design/ (GDD, roadmap, technical prompt, copied from Downloads); t… | .claude-state/journal/2026-12-29/203425-092r-claude-record.md
@@ -14,3 +14,4 @@ R10 | 2026-12-29 | open | in force | Git and the public GitHub repository | He h
 R11 | 2026-12-29 | finding | in force | Unreal and the PC | Unreal 5.9.0 is in C:/Users/zanto/Epic Games/UE_5.9, the Launcher under AppData/Local/Epic Games, V… | .claude-state/journal/2026-12-29/203425-092r-claude-record.md
 R12 | 2026-12-29 | decision | in force | Unreal and the PC | The project is AuraGame/, C++ Third Person with no variant, Unreal 5.9 (in place of the generation… | .claude-state/journal/2026-12-29/203425-092r-claude-record.md
 R13 | 2026-12-29 | open | in force | Unreal and the PC | GENERATION_PLAN.md still says 5.8.4, installs and disk risk (lines 10, 32-33, 42-43, 71-72) -> corr… | .claude-state/journal/2026-12-29/203425-092r-claude-record.md
+R14 | 2026-12-29 | finding | in force | Code only from external coders (OpenCode Go) | External coders ran real work in T2 and T3; PA3's judge also refuses them direct registry reads and… | .claude-state/journal/2026-12-29/205046-097r-claude-record.md
